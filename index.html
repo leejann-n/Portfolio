@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>이재은 | AI Agent 포트폴리오</title>
+  <meta name="description" content="이재은 포트폴리오 · 데이터 기반 AI Agent 개발자">
+  <!-- 링크 공유 미리보기. 배포 후 og:image를 전체 주소(https://내주소/assets/images/og.png)로 바꾸세요. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="이재은 | AI Agent 포트폴리오">
+  <meta property="og:description" content="데이터 분석 전공을 바탕으로 업무 자동화와 AI Agent를 다루는 이재은의 포트폴리오">
+  <meta property="og:image" content="assets/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <nav class="topnav glass" aria-label="섹션 바로가기">
+    <a href="#profile">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#side">Side Project</a>
+    <a href="#skills">Skills</a>
+    <a href="#journey">Journey</a>
+  </nav>
+
+  <main class="container">
+    <!-- 1. 첫 화면 -->
+    <header id="profile" class="glass hoverable profile-card"></header>
+
+    <!-- 2. About -->
+    <section id="about" aria-labelledby="h-about">
+      <h2 id="h-about" class="section-title">About</h2>
+      <div id="about-body" class="glass about-card"></div>
+    </section>
+
+    <!-- 3. Projects -->
+    <section id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects" class="section-title">Projects</h2>
+      <div id="project-list" class="card-grid"></div>
+    </section>
+
+    <!-- 4. Side Project -->
+    <section id="side" aria-labelledby="h-side">
+      <h2 id="h-side" class="section-title">Side Project</h2>
+      <div id="side-list" class="side-list"></div>
+    </section>
+
+    <!-- 5. Skills -->
+    <section id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills" class="section-title">Skills</h2>
+      <ul id="skill-list" class="skill-list"></ul>
+    </section>
+
+    <!-- 6. Journey -->
+    <section id="journey" aria-labelledby="h-journey">
+      <h2 id="h-journey" class="section-title">Journey</h2>
+      <ol id="journey-list" class="timeline"></ol>
+    </section>
+
+    <noscript><p>이 페이지를 보려면 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+
+  <!-- 7. 푸터 -->
+  <footer id="footer" class="footer"></footer>
+
+  <!-- 프로젝트 상세 모달 -->
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="닫기">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="particles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
