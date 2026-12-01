@@ -34,7 +34,6 @@
   /* ---------- 1. 첫 화면 ---------- */
   function renderProfile() {
     const p = data.profile;
-    const contact = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
     $("profile").append(
       el("div", { class: "hero-text" },
         el("h1", {}, p.headline),
@@ -48,19 +47,29 @@
         image(p.image, `${p.name} 캐릭터`, "avatar"),
         el("p", { class: "hero-name" }, p.name),
         el("p", { class: "hero-role" }, p.role),
-        el("dl", { class: "contact-list" },
-          contact("Email", p.email),
-          ...(p.phone ? [contact("Phone", p.phone)] : []),
-        ),
+        el("a", { class: "id-mail", href: `mailto:${p.email}` }, p.email),
       ),
-      el("ul", { class: "strengths", "aria-label": "강점" }, ...p.strengths.map((s) =>
-        el("li", {},
-          el("span", { class: "strength-icon", "aria-hidden": "true" }, s.icon),
-          el("strong", {}, s.title),
-          el("span", { class: "strength-note" }, s.note),
-        ),
-      )),
     );
+  }
+
+  /* ---------- 2. 흐름 한 줄 ---------- */
+  function renderFlow() {
+    if (!data.flow.length) return document.querySelector(".flow").remove();
+    $("flow-list").append(...data.flow.map((step) => {
+      const link = el("a", { class: `flow-step tone-${step.project}`, href: `#project-${step.project}` },
+        el("strong", {}, step.title),
+        el("span", {}, step.note),
+      );
+      // 이동한 프로젝트 카드를 잠깐 강조합니다.
+      link.addEventListener("click", () => {
+        const card = $(`project-${step.project}`);
+        if (!card) return;
+        card.classList.remove("spotlight");
+        void card.offsetWidth;
+        card.classList.add("spotlight");
+      });
+      return el("li", {}, link);
+    }));
   }
 
   /* ---------- 3~4. 프로젝트 ---------- */
@@ -71,7 +80,7 @@
     const more = el("button", { type: "button", class: "btn open-detail", "aria-haspopup": "dialog" }, "자세히 보기");
     for (const button of [media, more]) button.addEventListener("click", () => openProject(project));
 
-    return el("article", { class: "project", style: `--tone: ${project.color}` },
+    return el("article", { id: `project-${project.id}`, class: "project", style: `--tone: ${project.color}` },
       media,
       el("div", { class: "project-text" },
         el("p", { class: "project-meta" }, meta(project)),
@@ -91,14 +100,26 @@
 
   /* ---------- 5. Skills ---------- */
   function renderSkills() {
-    $("skill-list").append(...data.skills.map((group) =>
-      el("article", { class: "skill-group", style: `--tone: ${group.color}` },
-        el("h3", {}, group.category),
-        el("ul", {}, ...group.items.map((s) =>
-          el("li", {}, el("strong", {}, s.name), el("span", {}, s.detail)),
-        )),
+    const projects = [...data.projects, ...data.sideProjects];
+
+    // 태그 안의 프로젝트 이름을 누르면 그 프로젝트의 상세 창이 열립니다.
+    const projectLink = (id) => {
+      const project = projects.find((p) => p.id === id);
+      if (!project) return null;
+      const button = el("button", { type: "button", class: `skill-project tone-${id}`, "aria-haspopup": "dialog" }, project.short);
+      button.addEventListener("click", () => openProject(project));
+      return button;
+    };
+
+    $("skill-list").append(...data.skills.used.map((s) =>
+      el("li", { class: "skill-tag" },
+        el("strong", {}, s.name),
+        ...s.projects.map(projectLink).filter(Boolean),
       ),
     ));
+    if (data.skills.learned.length) {
+      $("skill-learned").textContent = `학습한 기술 · ${data.skills.learned.join(" · ")}`;
+    }
   }
 
   /* ---------- 6. Journey ---------- */
@@ -119,7 +140,6 @@
     const email = data.profile.email;
     $("contact-mail").textContent = email;
     $("contact-mail").href = `mailto:${email}`;
-    $("contact-phone").textContent = data.profile.phone ? `Phone ${data.profile.phone}` : "";
     $("copyright").textContent = data.footer;
   }
 
@@ -133,7 +153,7 @@
         observer.unobserve(entry.target);
       }
     }, { threshold: 0.12 });
-    document.querySelectorAll(".section-title, .project, .skill-group, .journey > li").forEach((node) => {
+    document.querySelectorAll(".hero-text, .id-card, .flow-list li, .section-title, .project, .skill-tag, .skill-learned, .journey > li, .footer .wrap > *").forEach((node) => {
       node.classList.add("reveal");
       observer.observe(node);
     });
@@ -184,6 +204,7 @@
 
   document.title = data.pageTitle;
   renderProfile();
+  renderFlow();
   renderProjects();
   renderSkills();
   renderJourney();

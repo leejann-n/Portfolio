@@ -16,21 +16,21 @@ const SITE_DATA = {
     role: "AI Agent 개발자",
     headline: "From data to AI",
     intro: "데이터를 분석하고, AI로 확장합니다.",
-    // 첫 화면에 보이는 강점
-    strengths: [
-      { icon: "🧹", title: "데이터 전처리", note: "소설 텍스트, 풍력 시계열 데이터" },
-      { icon: "📄", title: "문서 자동화", note: "XLSX · DOCX · PPTX · PDF" },
-      { icon: "🤝", title: "AI 협업", note: "Claude Code로 게임 사이트 제작" },
-    ],
     email: "jeaeun0311@naver.com",
-    // 공개되는 값입니다. 비워두면("") 전화번호 칸이 숨겨집니다.
-    phone: "010-****-****",
     image: "assets/images/profile.svg",
   },
 
+  // 2. 흐름 한 줄 — 누르면 해당 프로젝트(id)로 이동합니다. []로 비우면 숨겨집니다.
+  flow: [
+    { title: "데이터",  note: "탐색과 전처리",   project: "wind" },
+    { title: "AI 모델", note: "GPT 파인튜닝",    project: "story" },
+    { title: "자동화",  note: "문서 업무 자동화", project: "workclone" },
+  ],
+
   /*
    * 3. Projects — 이미지나 '자세히 보기'를 누르면 상세 내용이 열립니다.
-   *   color    : 카드 배경색
+   *   id, short: Skills 태그에서 프로젝트를 연결할 때 쓰는 이름표와 짧은 이름
+   *   color    : 카드 배경색 (Side Project는 어두운 네온 디자인이라 사용하지 않음)
    *   role     : 내가 맡은 일
    *   sections : 상세 화면의 추가 항목 { heading: "제목", items: ["내용", ...] }
    *   images   : 상세 화면에 보여줄 이미지 { src: "경로", caption: "설명" }  (없으면 [])
@@ -39,6 +39,8 @@ const SITE_DATA = {
   projects: [
     {
       color: "#e8f5ee",
+      id: "workclone",
+      short: "WORK CLONE",
       title: "WORK CLONE · 업무 자동화 플랫폼",
       period: "2026.11",
       type: "4인 팀 · 3일 미니 프로젝트",
@@ -90,6 +92,8 @@ const SITE_DATA = {
     },
     {
       color: "#f0ecff",
+      id: "story",
+      short: "Story Illustrations",
       title: "Illustrations Beyond the Story",
       period: "2023",
       type: "팀 프로젝트",
@@ -108,6 +112,8 @@ const SITE_DATA = {
     },
     {
       color: "#e6f4fd",
+      id: "wind",
+      short: "풍력 데이터 분석",
       title: "풍력발전량 예측 데이터 분석",
       period: "2025.04 – 2025.11",
       type: "데이터 분석",
@@ -142,6 +148,8 @@ const SITE_DATA = {
   sideProjects: [
     {
       color: "#fdeef5",
+      id: "arcade",
+      short: "MIDNIGHT ARCADE",
       title: "MIDNIGHT ARCADE · 자정 오락실",
       period: "",
       type: "Claude Code 활용 프로젝트",
@@ -160,36 +168,20 @@ const SITE_DATA = {
     },
   ],
 
-  // 5. Skills — 분야(category)별로 묶고, detail에 무엇을 해봤는지 적습니다.
-  skills: [
-    {
-      category: "데이터 분석",
-      color: "#eef4ff",
-      items: [
-        { name: "Python", detail: "데이터 분석 코드 작성 (대학 과정, 풍력 데이터 분석)" },
-        { name: "Pandas", detail: "CSV 불러오기, 결측치·중복 확인과 제거, 시간 형식 변환, 기초 통계" },
-        { name: "R",      detail: "대학 과정에서 학습" },
-        { name: "SQL",    detail: "대학 과정에서 학습" },
-      ],
-    },
-    {
-      category: "AI · 모델",
-      color: "#f3efff",
-      items: [
-        { name: "PyTorch",       detail: "대학 과정에서 학습" },
-        { name: "GPT 파인튜닝",  detail: "장르별 소설 생성 서비스에서 담당" },
-        { name: "텍스트 전처리", detail: "소설 생성 모델용 데이터 정리" },
-      ],
-    },
-    {
-      category: "자동화 · 도구",
-      color: "#fff1ec",
-      items: [
-        { name: "문서 업무 자동화", detail: "XLSX·DOCX·PPTX·PDF 시나리오 약 10개 설계·테스트" },
-        { name: "Claude Code",      detail: "브라우저 게임 포털 MIDNIGHT ARCADE 제작" },
-      ],
-    },
-  ],
+  // 5. Skills
+  //   used    : 프로젝트에서 사용한 기술. projects에는 위 프로젝트의 id를 적습니다.
+  //   learned : 학습만 한 기술 (아래에 작게 한 줄로 표시)
+  skills: {
+    used: [
+      { name: "Python",           projects: ["wind"] },
+      { name: "Pandas",           projects: ["wind"] },
+      { name: "GPT 파인튜닝",     projects: ["story"] },
+      { name: "텍스트 전처리",    projects: ["story"] },
+      { name: "문서 업무 자동화", projects: ["workclone"] },
+      { name: "Claude Code",      projects: ["arcade"] },
+    ],
+    learned: ["R", "SQL", "PyTorch"],
+  },
 
   // 6. Journey (최근 것부터) — details가 없으면 []
   journey: [
