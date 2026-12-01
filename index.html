@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <title>이재은 | AI Agent 포트폴리오</title>
-  <meta name="description" content="이재은 포트폴리오 · From data to AI">
+  <title>이재은 | AI Agent 워크플로</title>
+  <meta name="description" content="데이터에서 AI, 자동화로 이어지는 이재은의 포트폴리오">
   <!-- 링크 공유 미리보기. 배포 주소가 바뀌면 og:url과 og:image도 바꾸세요. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -17,91 +16,87 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2316181d'/><text x='50' y='68' font-size='52' font-weight='800' fill='white' text-anchor='middle' font-family='sans-serif'>J</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b4be6'/><path d='M28 50h44' stroke='white' stroke-width='9'/><circle cx='28' cy='50' r='13' fill='white'/><circle cx='72' cy='50' r='13' fill='white'/></svg>">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-view="canvas">
   <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="#profile">이재은</a>
-      <nav aria-label="섹션 바로가기">
-        <a href="#projects">Projects</a>
-        <a href="#side">Side Project</a>
-        <a href="#skills">Skills</a>
-        <a href="#journey">Journey</a>
-      </nav>
+    <p class="brand"><span class="brand-dot" aria-hidden="true"></span><span id="brand-name"></span></p>
+    <div class="view-switch" role="group" aria-label="보기 방식">
+      <button type="button" data-view-button="canvas" aria-pressed="true">워크플로</button>
+      <button type="button" data-view-button="all" aria-pressed="false">전체 보기</button>
     </div>
+    <a id="top-mail" class="btn btn-small" href="#">연락하기</a>
   </header>
 
   <main>
-    <!-- 1. 첫 화면 -->
-    <div id="profile" class="hero wrap"></div>
+    <!-- 워크플로 화면 -->
+    <div id="canvas-view">
+      <section class="canvas" aria-labelledby="headline">
+        <div class="intro-row">
+          <div>
+            <h1 id="headline"></h1>
+            <p id="intro" class="intro"></p>
+          </div>
+          <div class="run-area">
+            <button type="button" id="run-button" class="btn btn-run">▶ 실행</button>
+            <p class="hint">실행하면 단계가 차례로 켜집니다. 노드를 누르면 자세히 볼 수 있어요.</p>
+          </div>
+        </div>
 
-    <!-- 2. 흐름 한 줄 -->
-    <nav class="flow wrap" aria-label="데이터에서 자동화까지">
-      <ol id="flow-list" class="flow-list"></ol>
-    </nav>
+        <ol id="pipeline" class="pipeline"></ol>
 
-    <!-- 3. Projects -->
-    <section id="projects" class="section" aria-labelledby="h-projects">
-      <div class="wrap">
-        <h2 id="h-projects" class="section-title">Projects</h2>
-        <div id="project-list" class="project-list"></div>
-      </div>
-    </section>
+        <div class="console">
+          <p class="console-title">실행 로그</p>
+          <ol id="log" aria-live="polite"></ol>
+        </div>
+      </section>
 
-    <!-- 4. Side Project -->
-    <section id="side" class="section arcade" aria-labelledby="h-side">
-      <div class="wrap">
-        <h2 id="h-side" class="section-title">Side Project</h2>
-        <div id="side-list" class="project-list"></div>
-      </div>
-    </section>
+      <section class="history" aria-labelledby="h-history">
+        <h2 id="h-history">Journey</h2>
+        <ol id="history-list" class="timeline"></ol>
+      </section>
+    </div>
 
-    <!-- 5. Skills -->
-    <section id="skills" class="section tint" aria-labelledby="h-skills">
-      <div class="wrap">
-        <h2 id="h-skills" class="section-title">Skills</h2>
-        <ul id="skill-list" class="skill-list"></ul>
-        <p id="skill-learned" class="skill-learned"></p>
-      </div>
-    </section>
+    <!-- 전체 보기 -->
+    <div id="all-view" class="all" hidden></div>
 
-    <!-- 6. Journey -->
-    <section id="journey" class="section" aria-labelledby="h-journey">
-      <div class="wrap">
-        <h2 id="h-journey" class="section-title">Journey</h2>
-        <ol id="journey-list" class="journey"></ol>
-      </div>
-    </section>
-
-    <noscript><p class="wrap">이 페이지를 보려면 JavaScript를 켜 주세요.</p></noscript>
+    <noscript><p class="noscript">이 페이지를 보려면 JavaScript를 켜 주세요.</p></noscript>
   </main>
 
-  <!-- 7. 푸터 -->
   <footer class="footer">
-    <div class="wrap">
-      <h2>함께 이야기 나누고 싶습니다.</h2>
-      <a id="contact-mail" class="footer-mail" href="#"></a>
-      <small id="copyright"></small>
-    </div>
+    <a id="foot-mail" href="#"></a>
+    <small id="copyright"></small>
   </footer>
 
-  <!-- 프로젝트 상세 모달 -->
-  <dialog id="modal" class="modal" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modal-title"></h3>
-        <button type="button" id="modal-close" class="icon-btn" aria-label="닫기">✕</button>
-      </div>
-      <div id="modal-body" class="modal-body"></div>
+  <!-- 프로젝트 상세 패널 -->
+  <dialog id="panel" class="panel" aria-labelledby="panel-title">
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
     </div>
+    <div id="panel-body" class="panel-body"></div>
+  </dialog>
+
+  <!-- 게임 창 -->
+  <dialog id="game" class="window" aria-labelledby="game-title">
+    <div id="game-bar" class="window-bar">
+      <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2 id="game-title"></h2>
+      <button type="button" id="game-info" class="window-btn">정보</button>
+      <a id="game-open" class="window-btn" target="_blank" rel="noopener">새 탭 ↗</a>
+      <button type="button" id="game-max" class="window-btn" aria-pressed="false">크게</button>
+      <button type="button" class="window-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="game-tabs" class="window-tabs" role="group" aria-label="게임 선택"></div>
+    <div id="game-stage" class="window-stage"></div>
   </dialog>
 
   <script src="data.js"></script>
+  <script src="workflow.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
