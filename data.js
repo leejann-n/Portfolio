@@ -18,7 +18,9 @@ const SITE_DATA = {
     intro: "데이터를 분석하고, AI로 확장합니다.",
     email: "jeaeun0311@naver.com",
     // 공개되는 값입니다. 비워두면("") 전화번호 칸이 숨겨집니다.
-    phone: "010-****-****",
+    phone: "010-****-8849",
+    // GitHub 주소. 비워두면("") GitHub 링크가 숨겨집니다.
+    github: "https://github.com/leejann-n",
     image: "assets/images/profile.svg",
   },
 

@@ -29,7 +29,11 @@
       <button type="button" data-view-button="canvas" aria-pressed="true">워크플로</button>
       <button type="button" data-view-button="all" aria-pressed="false">전체 보기</button>
     </div>
-    <a id="top-mail" class="btn btn-small" href="#">연락하기</a>
+    <div class="top-actions">
+      <a id="top-github" class="btn btn-small btn-dark gh" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+      <button type="button" id="copy-mail" class="btn btn-small">이메일 복사</button>
+    </div>
+    <p id="copy-toast" class="toast" role="status"></p>
   </header>
 
   <main>
@@ -68,7 +72,10 @@
   </main>
 
   <footer class="footer">
-    <a id="foot-mail" href="#"></a>
+    <div class="contact-links">
+      <a id="foot-mail" href="#"></a>
+      <a id="foot-github" class="gh" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+    </div>
     <small id="copyright"></small>
   </footer>
 

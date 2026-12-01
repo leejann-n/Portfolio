@@ -20,6 +20,10 @@
   const meta = (p) => [p.period, p.type].filter(Boolean).join(" · ");
   const chips = (items, className = "chips") => el("ul", { class: className }, ...items.map((t) => el("li", {}, t)));
   const skillsOf = (id) => data.skills.used.filter((s) => s.projects.includes(id)).map((s) => s.name);
+  // data.js의 github 값이 비어 있으면 링크를 만들지 않습니다.
+  const githubLinks = (label) => data.profile.github
+    ? [el("a", { class: "gh", href: data.profile.github, target: "_blank", rel: "noopener noreferrer" }, label)]
+    : [];
 
   const linkRow = (links) => links.length
     ? [
@@ -44,6 +48,7 @@
       el("span", { class: "node-contact" },
         el("a", { href: `mailto:${me.email}` }, me.email),
         ...(me.phone ? [el("span", {}, me.phone)] : []),
+        ...githubLinks("GitHub"),
       ),
     );
     nodes.push({ element: start, log: `${me.name} · ${me.role}` });
@@ -63,7 +68,7 @@
       );
       button.addEventListener("click", () => (isGame ? openGame(project) : openPanel(project)));
 
-      const connector = el("span", { class: "connector", "aria-hidden": "true" });
+      const connector = el("span", { class: `connector tone-${project.id}`, "aria-hidden": "true" });
       connectors.push(connector);
       nodes.push({ element: button, log: `${step.title} · ${step.note} (${project.short})` });
       $("pipeline").append(el("li", {}, connector, button));
@@ -145,6 +150,7 @@
 
   function openPanel(project) {
     $("panel-title").textContent = project.title;
+    panel.className = `panel tone-${project.id}`;
     $("panel-body").replaceChildren(...detail(project));
     panel.showModal();
     $("panel-body").scrollTop = 0;
@@ -275,13 +281,16 @@
         el("div", {},
           el("h1", {}, `${me.name} · ${me.role}`),
           el("p", {}, `${me.headline} — ${me.intro}`),
-          el("a", { href: `mailto:${me.email}` }, me.email),
-          ...(me.phone ? [el("p", {}, me.phone)] : []),
+          el("div", { class: "contact-links" },
+            el("a", { href: `mailto:${me.email}` }, me.email),
+            ...(me.phone ? [el("span", {}, me.phone)] : []),
+            ...githubLinks("github.com/" + (me.github || "").split("/").filter(Boolean).pop()),
+          ),
         ),
       ),
       el("h2", {}, "Skills"),
       el("ul", { class: "all-skills" }, ...data.skills.used.map((s) =>
-        el("li", {}, el("strong", {}, s.name), el("span", {}, s.projects.map((id) => findProject(id)?.short).filter(Boolean).join(", "))))),
+        el("li", { class: `tone-${s.projects[0]}` }, el("strong", {}, s.name), el("span", {}, s.projects.map((id) => findProject(id)?.short).filter(Boolean).join(", "))))),
       el("p", { class: "learned" }, `학습한 기술 · ${data.skills.learned.join(" · ")}`),
       el("h2", {}, "Projects"),
       el("div", { class: "summary-grid" }, ...projects.map(card)),
@@ -311,14 +320,36 @@
   }
   addEventListener("hashchange", () => setView(location.hash === "#all" ? "all" : "canvas"));
 
+  /* ---------- 이메일 복사 ---------- */
+  let toastTimer;
+  $("copy-mail").addEventListener("click", async () => {
+    const email = data.profile.email;
+    let message = `${email} 복사했어요`;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // 브라우저가 복사를 막으면 주소를 보여줘서 직접 복사할 수 있게 합니다.
+      message = `복사하지 못했어요. 직접 복사해 주세요: ${email}`;
+    }
+    $("copy-toast").textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("copy-toast").textContent = ""; }, 4000);
+  });
+
   /* ---------- 시작 ---------- */
   const me = data.profile;
   $("brand-name").textContent = me.name;
   $("headline").textContent = me.headline;
   $("intro").textContent = me.intro;
-  $("top-mail").href = $("foot-mail").href = `mailto:${me.email}`;
+  $("foot-mail").href = `mailto:${me.email}`;
   $("foot-mail").textContent = me.phone ? `${me.email} · ${me.phone}` : me.email;
   $("copyright").textContent = data.footer;
+  if (me.github) {
+    for (const link of [$("top-github"), $("foot-github")]) {
+      link.href = me.github;
+      link.hidden = false;
+    }
+  }
   renderPipeline();
   $("history-list").append(...timeline());
   renderAll();
