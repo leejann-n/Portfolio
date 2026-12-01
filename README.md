@@ -1,4 +1,4 @@
-# 이재은 포트폴리오
+# 포트폴리오 사이트
 
 빌드 과정이 없는 HTML + CSS + JavaScript 한 페이지 사이트입니다.
 구성: 첫 화면 → Projects → Side Project → Skills → Journey
