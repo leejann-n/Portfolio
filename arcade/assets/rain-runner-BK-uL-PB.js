@@ -1,0 +1,15 @@
+import{a as e,d as t,u as n}from"./widgets-CpRkio5F.js";import{t as r}from"./game-shell-DEDDMVmS.js";import{a as i,i as a,n as o,o as s,r as c,s as l,t as u}from"./render-bSUgsMye.js";var d=1/120,f=e=>`${e}m`,p=r({id:`rain-runner`,title:`레인 러너`,formatScore:f});p.stage.innerHTML=`
+  <div class="runner-board">
+    <canvas aria-label="레인 러너 게임 화면"></canvas>
+    <p class="runner-score"></p>
+    <div class="runner-overlay">
+      <h2></h2>
+      <p></p>
+      <button type="button"></button>
+    </div>
+  </div>
+  <p class="runner-help">점프 Space · ↑ · W (공중에서 한 번 더) / 슬라이드 ↓ · S / 일시정지 P · Esc</p>
+  <div class="runner-pad">
+    <button type="button" data-action="slide">▼ 슬라이드</button>
+    <button type="button" data-action="jump">▲ 점프</button>
+  </div>`;var m=e=>p.stage.querySelector(e),h=m(`.runner-board`),g=m(`.runner-overlay`),_=m(`.runner-overlay button`),v=m(`.runner-score`),y=`ready`,b=o(),x=0,S=0,C=0;function w(e,t,n){g.hidden=!1,g.querySelector(`h2`).textContent=e,g.querySelector(`p`).textContent=t,_.textContent=n}function T(){let e=`${String(i(b)).padStart(4,`0`)}m`;v.textContent!==e&&(v.textContent=e)}function E(){y!==`playing`&&(y===`over`&&performance.now()-S<600||(y!==`paused`&&(b=o()),x=0,y=`playing`,g.hidden=!0,_.blur(),T()))}function D(){y===`playing`&&(y=`paused`,s(b,!1),w(`일시정지`,`비가 조금 잦아들 때까지.`,`계속하기`))}function O(){y=`over`,S=performance.now();let e=i(b),t=p.finishRound(e);w(t.isRecord?`🏆 신기록!`:`GAME OVER`,`${f(e)} · 코인 +${t.coinsEarned}`,`다시 달리기`)}function k(){if(y!==`playing`)return;let t=c(b);t&&e(t===`double`?`doubleJump`:`jump`)}function A(t){y===`playing`&&s(b,t)&&e(`slide`)}var j=t(m(`canvas`),()=>M());function M(){u(j.ctx,j.width,j.height,{...b,time:C})}n(t=>{if(y!==`paused`&&(C+=t),y===`playing`){for(x+=t;y===`playing`&&x>=d;){x-=d;for(let t of l(b,d))t===`jump`&&e(`jump`),t===`slide`&&e(`slide`);b.over&&O()}T()}M()}).start();var N=[`Space`,`ArrowUp`,`KeyW`],P=[`ArrowDown`,`KeyS`],F=e=>!!e?.closest?.(`a, button`);window.addEventListener(`keydown`,e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code===`KeyP`||e.code===`Escape`){y===`paused`?E():D();return}let t=N.includes(e.code),n=P.includes(e.code),r=e.code===`Space`||e.code===`Enter`;r&&F(e.target)||(t||n||r)&&(e.preventDefault(),e.repeat||(y===`playing`?t?k():n&&A(!0):r&&E()))}),window.addEventListener(`keyup`,e=>{N.includes(e.code)&&a(b),P.includes(e.code)&&A(!1)}),_.addEventListener(`click`,()=>{e(`click`),E()});function I(e,t,n){e.addEventListener(`pointerdown`,n=>{n.button!==0||e===h&&F(n.target)||(n.preventDefault(),e.setPointerCapture(n.pointerId),e.classList.add(`is-held`),t())});for(let t of[`pointerup`,`pointercancel`])e.addEventListener(t,()=>{e.classList.remove(`is-held`),n()})}var L=m(`[data-action="jump"]`),R=m(`[data-action="slide"]`);I(h,k,()=>a(b)),I(L,()=>y===`playing`?k():E(),()=>a(b)),I(R,()=>A(!0),()=>A(!1)),L.addEventListener(`click`,e=>{e.detail===0&&(y===`playing`?k:E)()}),R.addEventListener(`click`,e=>{e.detail===0&&(A(!0),A(!1))}),document.addEventListener(`visibilitychange`,()=>document.hidden&&D()),window.addEventListener(`blur`,D),T(),w(`레인 러너`,`틈과 실외기는 점프로, 매달린 간판은 슬라이드로!`,`달리기`);

@@ -4,7 +4,7 @@
       <stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#fce7f3"/>
     </linearGradient>
     <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6b4a3f"/><stop offset="1" stop-color="#8a6253"/>
+      <stop offset="0" stop-color="#17151b"/><stop offset="1" stop-color="#2e2a35"/>
     </linearGradient>
   </defs>
   <rect width="400" height="400" fill="url(#bg)"/>
@@ -24,17 +24,14 @@
   <path d="M200 70C140 70 112 112 112 176c22-4 48-22 62-48c18 24 66 44 114 46C288 112 260 70 200 70Z" fill="url(#hair)"/>
   <path d="M118 150c-14 60-10 130-22 200c26-14 40-50 40-100z" fill="url(#hair)"/>
   <path d="M282 150c14 60 10 130 22 200c-26-14-40-50-40-100z" fill="url(#hair)"/>
-  <path d="M150 98q36-22 82-10" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
-
-  <!-- 머리핀 -->
-  <path d="M258 106l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="#fde68a"/>
+  <path d="M150 98q36-22 82-10" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="8" stroke-linecap="round"/>
 
   <!-- 눈 -->
-  <ellipse cx="167" cy="192" rx="12" ry="16" fill="#3b2a26"/>
-  <ellipse cx="233" cy="192" rx="12" ry="16" fill="#3b2a26"/>
+  <ellipse cx="167" cy="192" rx="12" ry="16" fill="#1d181c"/>
+  <ellipse cx="233" cy="192" rx="12" ry="16" fill="#1d181c"/>
   <circle cx="171" cy="186" r="5" fill="#ffffff"/><circle cx="237" cy="186" r="5" fill="#ffffff"/>
   <circle cx="163" cy="199" r="2.5" fill="#ffffff"/><circle cx="229" cy="199" r="2.5" fill="#ffffff"/>
-  <path d="M152 164q14-9 29-3M219 161q15-6 29 3" fill="none" stroke="#6b4a3f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M152 164q14-9 29-3M219 161q15-6 29 3" fill="none" stroke="#2a252e" stroke-width="4" stroke-linecap="round"/>
 
   <!-- 볼, 코, 입 -->
   <ellipse cx="146" cy="220" rx="15" ry="9" fill="#fb9fa8" opacity=".55"/>

@@ -13,29 +13,24 @@ const SITE_DATA = {
   // 1. 첫 화면
   profile: {
     name: "이재은",
-    title: "데이터 기반 AI Agent 개발자",
-    // 첫 화면의 큰 문장 (\n 은 줄바꿈)
-    headline: "데이터를 이해하고,\n반복 업무를 AI로 바꿉니다.",
-    intro: "데이터 분석 전공을 바탕으로 AI Agent를 공부하고 있습니다.",
+    role: "AI Agent 개발자",
+    headline: "From data to AI",
+    intro: "데이터를 분석하고, AI로 확장합니다.",
     // 첫 화면에 보이는 강점
     strengths: [
-      { title: "데이터 전처리", note: "텍스트 · 시계열 데이터" },
-      { title: "문서 업무 자동화", note: "XLSX · DOCX · PPTX · PDF" },
-      { title: "AI 도구 활용", note: "Claude Code · AI와 문제 해결" },
+      { icon: "🧹", title: "데이터 전처리", note: "소설 텍스트, 풍력 시계열 데이터" },
+      { icon: "📄", title: "문서 자동화", note: "XLSX · DOCX · PPTX · PDF" },
+      { icon: "🤝", title: "AI 협업", note: "Claude Code로 게임 사이트 제작" },
     ],
     email: "jeaeun0311@naver.com",
+    // 공개되는 값입니다. 비워두면("") 전화번호 칸이 숨겨집니다.
+    phone: "010-****-****",
     image: "assets/images/profile.svg",
   },
 
-  // 2. About — 문단마다 따옴표로 하나씩
-  about: [
-    "대학교 데이터과학부에서 Python, SQL, PyTorch 등을 공부하며 데이터를 다루는 기초를 쌓았습니다.",
-    "전공으로 배운 데이터 분석을 다른 분야에도 접목하고 싶어 AI Agent를 공부하고 있습니다. 지금은 NVIDIA AI CAMPUS에서 배우며, 반복 업무를 AI로 자동화하는 프로젝트를 경험했습니다.",
-    "AI Agent 개발 분야의 신입 포지션을 목표로 하고 있습니다.",
-  ],
-
   /*
    * 3. Projects — 이미지나 '자세히 보기'를 누르면 상세 내용이 열립니다.
+   *   color    : 카드 배경색
    *   role     : 내가 맡은 일
    *   sections : 상세 화면의 추가 항목 { heading: "제목", items: ["내용", ...] }
    *   images   : 상세 화면에 보여줄 이미지 { src: "경로", caption: "설명" }  (없으면 [])
@@ -43,11 +38,12 @@ const SITE_DATA = {
    */
   projects: [
     {
+      color: "#e8f5ee",
       title: "WORK CLONE · 업무 자동화 플랫폼",
       period: "2026.11",
       type: "4인 팀 · 3일 미니 프로젝트",
       thumbnail: "assets/images/projects/workclone.jpg",
-      summary: "업무 전·후 파일을 AI가 분석해 자동화를 만들고, 새 파일에 반복 실행하는 웹 플랫폼",
+      summary: "업무 전·후 파일만 올리면 AI가 반복 작업을 자동화하는 플랫폼",
       tags: ["업무 자동화", "LLM", "문서 처리"],
       role: [
         "건설사 인사팀 업무(현장 출역일보 노무비 집계, 안전교육일지, 현장 인력 현황 보고 등)를 XLSX·DOCX·PPTX·PDF 4종 문서 자동화 시나리오로 설계·구현·테스트",
@@ -65,9 +61,8 @@ const SITE_DATA = {
         {
           heading: "가장 어려웠던 점과 해결",
           items: [
-            "문제: 물류팀 파일은 형식이 정해져 있지 않고 단위도 제각각이었음",
-            "과정: AI와 대화하며 해결 방법을 찾음",
-            "해결: 모델을 업그레이드해 해당 파일도 직접 자동화",
+            "물류 파일은 형식이 정해져 있지 않고 단위도 달랐습니다.",
+            "AI와 원인을 짚어가며 모델을 업그레이드해 자동화했습니다.",
           ],
         },
         {
@@ -94,11 +89,12 @@ const SITE_DATA = {
       ],
     },
     {
+      color: "#f0ecff",
       title: "Illustrations Beyond the Story",
       period: "2023",
       type: "팀 프로젝트",
       thumbnail: "assets/images/projects/illustration.svg",
-      summary: "원하는 장르의 소설을 생성하고, 내용에 어울리는 일러스트를 만들어 주는 서비스",
+      summary: "장르를 고르면 소설을 쓰고 일러스트까지 그려주는 서비스",
       tags: ["GPT-3.5", "Stable Diffusion 2.0", "텍스트 전처리"],
       role: ["텍스트 전처리", "GPT 파인튜닝"],
       sections: [
@@ -111,11 +107,12 @@ const SITE_DATA = {
       images: [],
     },
     {
+      color: "#e6f4fd",
       title: "풍력발전량 예측 데이터 분석",
       period: "2025.04 – 2025.11",
       type: "데이터 분석",
       thumbnail: "assets/images/projects/wind.svg",
-      summary: "풍력발전량 예측 과제를 위한 기상·발전 데이터 탐색과 전처리",
+      summary: "발전량 예측을 위한 기상·발전 데이터 분석",
       tags: ["Python", "pandas", "데이터 분석"],
       role: [
         "Kaggle 풍력발전 데이터(두 지역, 각 43,800행) 탐색",
@@ -144,29 +141,54 @@ const SITE_DATA = {
   // 4. Side Project
   sideProjects: [
     {
+      color: "#fdeef5",
       title: "MIDNIGHT ARCADE · 자정 오락실",
       period: "",
       type: "Claude Code 활용 프로젝트",
       thumbnail: "assets/images/projects/arcade.jpg",
-      summary: "여러 브라우저 게임을 한곳에 담은 게임 포털. '새벽에도 불이 켜진 오락실'이 콘셉트",
+      summary: "Claude Code로 만든 브라우저 게임 모음",
       tags: ["Claude Code", "TypeScript", "Canvas"],
       role: ["Claude Code를 활용해 게임 사이트 제작"],
       sections: [
         { heading: "담긴 게임", items: ["넘버 하이스트", "네온 스웜", "네온 스네이크", "자정의 벽돌", "레인 러너"] },
         { heading: "구성", items: ["Vite + TypeScript, 게임 화면은 HTML5 Canvas", "효과음은 Web Audio로 합성", "일부 게임은 단계별로 개발 중"] },
       ],
-      links: [],
+      links: [
+        { label: "게임 플레이", url: "arcade/", note: "PC 키보드와 모바일 터치 지원" },
+      ],
       images: [{ src: "assets/images/projects/arcade.jpg", caption: "게임 포털 첫 화면" }],
     },
   ],
 
-  // 5. Skills — note: 어디서 사용했는지
+  // 5. Skills — 분야(category)별로 묶고, detail에 무엇을 해봤는지 적습니다.
   skills: [
-    { name: "Python",      note: "대학 과정 · 풍력 데이터 분석" },
-    { name: "SQL",         note: "대학 과정" },
-    { name: "PyTorch",     note: "대학 과정" },
-    { name: "pandas",      note: "풍력 데이터 분석" },
-    { name: "Claude Code", note: "게임 사이트 제작" },
+    {
+      category: "데이터 분석",
+      color: "#eef4ff",
+      items: [
+        { name: "Python", detail: "데이터 분석 코드 작성 (대학 과정, 풍력 데이터 분석)" },
+        { name: "Pandas", detail: "CSV 불러오기, 결측치·중복 확인과 제거, 시간 형식 변환, 기초 통계" },
+        { name: "R",      detail: "대학 과정에서 학습" },
+        { name: "SQL",    detail: "대학 과정에서 학습" },
+      ],
+    },
+    {
+      category: "AI · 모델",
+      color: "#f3efff",
+      items: [
+        { name: "PyTorch",       detail: "대학 과정에서 학습" },
+        { name: "GPT 파인튜닝",  detail: "장르별 소설 생성 서비스에서 담당" },
+        { name: "텍스트 전처리", detail: "소설 생성 모델용 데이터 정리" },
+      ],
+    },
+    {
+      category: "자동화 · 도구",
+      color: "#fff1ec",
+      items: [
+        { name: "문서 업무 자동화", detail: "XLSX·DOCX·PPTX·PDF 시나리오 약 10개 설계·테스트" },
+        { name: "Claude Code",      detail: "브라우저 게임 포털 MIDNIGHT ARCADE 제작" },
+      ],
+    },
   ],
 
   // 6. Journey (최근 것부터) — details가 없으면 []
@@ -174,7 +196,7 @@ const SITE_DATA = {
     {
       period: "2026.10 – 2027.04",
       title: "NVIDIA AI CAMPUS",
-      tag: "수강 중",
+      tag: "교육 과정",
       details: ["K-디지털 트레이닝 · AI코어 엔지니어 AX과정", "미니 프로젝트로 WORK CLONE 참여"],
     },
     { period: "2026", title: "카페화당", tag: "근무", details: [] },

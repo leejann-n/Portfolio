@@ -1,7 +1,7 @@
 # 이재은 포트폴리오
 
 빌드 과정이 없는 HTML + CSS + JavaScript 한 페이지 사이트입니다.
-구성: 첫 화면 → About → Projects → Side Project → Skills → Journey
+구성: 첫 화면 → Projects → Side Project → Skills → Journey
 
 ## 파일 구성
 
@@ -30,6 +30,19 @@ images: [
   { src: "assets/images/projects/illustration-1.jpg", caption: "생성한 일러스트" },
 ],
 ```
+
+## 게임(arcade 폴더) 갱신하기
+
+`arcade/`는 `C:\work\midnight-arcade`를 빌드한 결과입니다. 직접 고치지 말고 게임을 수정한 뒤 다시 빌드하세요.
+
+```powershell
+cd C:\work\midnight-arcade
+npm test
+npx tsc --noEmit
+npx vite build --base=./ --outDir C:\work\profile-sitercade --emptyOutDir
+```
+
+게임은 `index.html` 더블클릭으로는 실행되지 않고, 로컬 서버나 배포 주소에서 실행됩니다.
 
 ## 로컬에서 확인하기
 

@@ -34,29 +34,33 @@
   /* ---------- 1. 첫 화면 ---------- */
   function renderProfile() {
     const p = data.profile;
+    const contact = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
     $("profile").append(
-      el("div", { class: "hero-who" },
-        image(p.image, `${p.name} 프로필 이미지`, "avatar"),
-        el("div", {},
-          el("p", { class: "hero-name" }, p.name),
-          el("p", { class: "hero-title" }, p.title),
+      el("div", { class: "hero-text" },
+        el("h1", {}, p.headline),
+        el("p", { class: "intro" }, p.intro),
+        el("div", { class: "actions" },
+          el("a", { class: "btn", href: "#projects" }, "대표 작업 보기"),
+          el("a", { class: "btn btn-light", href: `mailto:${p.email}` }, "이메일 보내기"),
         ),
       ),
-      el("h1", {}, p.headline),
-      el("p", { class: "intro" }, p.intro),
-      el("div", { class: "actions" },
-        el("a", { class: "btn", href: "#projects" }, "대표 작업 보기"),
-        el("a", { class: "btn btn-light", href: `mailto:${p.email}` }, "이메일 보내기"),
+      el("div", { class: "id-card" },
+        image(p.image, `${p.name} 캐릭터`, "avatar"),
+        el("p", { class: "hero-name" }, p.name),
+        el("p", { class: "hero-role" }, p.role),
+        el("dl", { class: "contact-list" },
+          contact("Email", p.email),
+          ...(p.phone ? [contact("Phone", p.phone)] : []),
+        ),
       ),
       el("ul", { class: "strengths", "aria-label": "강점" }, ...p.strengths.map((s) =>
-        el("li", {}, el("strong", {}, s.title), el("span", {}, s.note)),
+        el("li", {},
+          el("span", { class: "strength-icon", "aria-hidden": "true" }, s.icon),
+          el("strong", {}, s.title),
+          el("span", { class: "strength-note" }, s.note),
+        ),
       )),
     );
-  }
-
-  /* ---------- 2. About ---------- */
-  function renderAbout() {
-    $("about-body").append(...data.about.map((text) => el("p", {}, text)));
   }
 
   /* ---------- 3~4. 프로젝트 ---------- */
@@ -67,9 +71,9 @@
     const more = el("button", { type: "button", class: "btn open-detail", "aria-haspopup": "dialog" }, "자세히 보기");
     for (const button of [media, more]) button.addEventListener("click", () => openProject(project));
 
-    return el("article", { class: "project" },
+    return el("article", { class: "project", style: `--tone: ${project.color}` },
       media,
-      el("div", {},
+      el("div", { class: "project-text" },
         el("p", { class: "project-meta" }, meta(project)),
         el("h3", {}, project.title),
         el("p", { class: "project-summary" }, project.summary),
@@ -87,8 +91,13 @@
 
   /* ---------- 5. Skills ---------- */
   function renderSkills() {
-    $("skill-list").append(...data.skills.map((s) =>
-      el("li", {}, el("strong", {}, s.name), el("span", {}, s.note)),
+    $("skill-list").append(...data.skills.map((group) =>
+      el("article", { class: "skill-group", style: `--tone: ${group.color}` },
+        el("h3", {}, group.category),
+        el("ul", {}, ...group.items.map((s) =>
+          el("li", {}, el("strong", {}, s.name), el("span", {}, s.detail)),
+        )),
+      ),
     ));
   }
 
@@ -110,7 +119,24 @@
     const email = data.profile.email;
     $("contact-mail").textContent = email;
     $("contact-mail").href = `mailto:${email}`;
+    $("contact-phone").textContent = data.profile.phone ? `Phone ${data.profile.phone}` : "";
     $("copyright").textContent = data.footer;
+  }
+
+  /* ---------- 스크롤하면 부드럽게 나타나기 ---------- */
+  function revealOnScroll() {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".section-title, .project, .skill-group, .journey > li").forEach((node) => {
+      node.classList.add("reveal");
+      observer.observe(node);
+    });
   }
 
   /* ---------- 프로젝트 상세 모달 ---------- */
@@ -158,9 +184,9 @@
 
   document.title = data.pageTitle;
   renderProfile();
-  renderAbout();
   renderProjects();
   renderSkills();
   renderJourney();
   renderFooter();
+  revealOnScroll();
 })();

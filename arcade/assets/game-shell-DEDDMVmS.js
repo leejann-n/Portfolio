@@ -1,0 +1,4 @@
+import{a as e,i as t,n,o as r,r as i,t as a}from"./widgets-CpRkio5F.js";function o({id:o,title:s,formatScore:c}){let l=document.querySelector(`#game`);if(!l)throw Error(`#game 요소가 필요합니다.`);let u=document.createElement(`header`);u.className=`shell-bar`,u.innerHTML=`
+    <a class="shell-bar__back" href="../../">◀ 오락실</a>
+    <h1 class="shell-bar__title"></h1>
+    <div class="shell-bar__tools"><span class="shell-bar__best"></span></div>`,u.querySelector(`h1`).textContent=s,u.querySelector(`.shell-bar__tools`).append(a(),n());let d=document.createElement(`main`);d.className=`shell-stage`,l.append(u,d);let f=u.querySelector(`.shell-bar__best`),p=()=>{let e=t(o);f.textContent=`최고 ${e===null?`-`:c(e)}`};return p(),r(p),{stage:d,finishRound(t,n=`gameOver`){let r=i(o,t);return e(n),setTimeout(()=>e(r.isRecord?`record`:`coin`),600),r}}}export{o as t};
