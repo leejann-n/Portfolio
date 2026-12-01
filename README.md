@@ -10,8 +10,7 @@
 | `data.js` | **모든 내용** (소개, 연락처, 프로젝트, 기술, 이력, 푸터) |
 | `index.html` | 페이지 뼈대 (브라우저 탭 제목과 검색 설명 포함) |
 | `style.css` | 디자인 |
-| `script.js` | 내용 표시, 타임라인, 프로젝트 상세 모달 |
-| `particles.js` | 배경 점·선 애니메이션 |
+| `script.js` | 내용 표시, 프로젝트 상세 모달 |
 | `assets/` | 이미지 |
 
 ## 내 자료로 바꾸기
@@ -19,7 +18,6 @@
 | 종류 | 넣는 곳 | 권장 비율 |
 | --- | --- | --- |
 | 프로필 사진 | `assets/images/` | 1:1 |
-| 기술 아이콘 | `assets/images/tech/` | 1:1 |
 | 프로젝트 이미지 | `assets/images/projects/` | 썸네일 16:10 |
 
 파일을 넣은 뒤 `data.js`의 경로를 맞춰주세요. 예: `illustration.svg`를 `illustration.jpg`로 바꿨다면 `data.js`의 경로도 `.jpg`로 수정합니다.

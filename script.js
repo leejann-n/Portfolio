@@ -1,4 +1,4 @@
-/* data.js의 내용을 화면에 그리고, 클릭 동작(타임라인/상세 모달)을 처리합니다. */
+/* data.js의 내용을 화면에 그리고, 프로젝트 상세 모달을 처리합니다. */
 (() => {
   const data = SITE_DATA;
   const $ = (id) => document.getElementById(id);
@@ -25,25 +25,32 @@
 
   const list = (items) => el("ul", {}, ...items.map((text) => el("li", {}, text)));
   const meta = (p) => [p.period, p.type].filter(Boolean).join(" · ");
-  const tags = (items) => el("span", { class: "tags" }, ...items.map((t) => el("span", { class: "badge" }, t)));
+  const tags = (items) => el("ul", { class: "tags" }, ...items.map((t) => el("li", {}, t)));
+  const external = (link) =>
+    el("a", { class: "btn btn-light", href: link.url, target: "_blank", rel: "noopener noreferrer" }, `${link.label} ↗`);
+  const linkNotes = (links) =>
+    links.filter((l) => l.note).map((l) => el("p", { class: "link-note" }, `${l.label}: ${l.note}`));
 
   /* ---------- 1. 첫 화면 ---------- */
   function renderProfile() {
     const p = data.profile;
     $("profile").append(
-      image(p.image, `${p.name} 프로필 사진`, "avatar"),
-      el("div", { class: "profile-info" },
-        el("h1", {}, p.name),
-        el("span", { class: "badge" }, p.title),
-        el("p", { class: "intro" }, p.intro),
-        el("ul", { class: "strengths", "aria-label": "강점" }, ...p.strengths.map((s) =>
-          el("li", {}, el("strong", {}, s.title), el("span", {}, s.note)),
-        )),
-        el("div", { class: "contact" },
-          el("a", { class: "btn", href: "#projects" }, "대표 작업 보기 ↓"),
-          el("a", { class: "btn btn-light", href: `mailto:${p.email}` }, `✉ ${p.email}`),
+      el("div", { class: "hero-who" },
+        image(p.image, `${p.name} 프로필 이미지`, "avatar"),
+        el("div", {},
+          el("p", { class: "hero-name" }, p.name),
+          el("p", { class: "hero-title" }, p.title),
         ),
       ),
+      el("h1", {}, p.headline),
+      el("p", { class: "intro" }, p.intro),
+      el("div", { class: "actions" },
+        el("a", { class: "btn", href: "#projects" }, "대표 작업 보기"),
+        el("a", { class: "btn btn-light", href: `mailto:${p.email}` }, "이메일 보내기"),
+      ),
+      el("ul", { class: "strengths", "aria-label": "강점" }, ...p.strengths.map((s) =>
+        el("li", {}, el("strong", {}, s.title), el("span", {}, s.note)),
+      )),
     );
   }
 
@@ -52,72 +59,58 @@
     $("about-body").append(...data.about.map((text) => el("p", {}, text)));
   }
 
-  /* ---------- 3~4. 프로젝트 카드 ---------- */
-  function projectCard(project, className) {
-    const node = el("button", { type: "button", class: `glass hoverable card ${className}`, "aria-haspopup": "dialog" },
-      el("span", { class: "thumb" }, image(project.thumbnail, "", "thumb-img")),
-      el("span", { class: "card-body" },
-        el("span", { class: "card-meta" }, meta(project)),
-        el("span", { class: "card-title" }, project.title),
-        el("span", { class: "card-summary" }, project.summary),
+  /* ---------- 3~4. 프로젝트 ---------- */
+  function projectRow(project) {
+    // 이미지와 '자세히 보기' 버튼이 같은 상세 창을 엽니다.
+    const media = el("button", { type: "button", class: "project-media", "aria-label": `${project.title} 자세히 보기`, "aria-haspopup": "dialog" },
+      image(project.thumbnail, "", "thumb-img"));
+    const more = el("button", { type: "button", class: "btn open-detail", "aria-haspopup": "dialog" }, "자세히 보기");
+    for (const button of [media, more]) button.addEventListener("click", () => openProject(project));
+
+    return el("article", { class: "project" },
+      media,
+      el("div", {},
+        el("p", { class: "project-meta" }, meta(project)),
+        el("h3", {}, project.title),
+        el("p", { class: "project-summary" }, project.summary),
         tags(project.tags),
-        el("span", { class: "card-action" }, "자세히 보기 ▶"),
+        el("div", { class: "actions" }, more, ...project.links.map(external)),
+        ...linkNotes(project.links),
       ),
     );
-    node.addEventListener("click", () => openProject(project));
-    return node;
   }
 
   function renderProjects() {
-    $("project-list").append(...data.projects.map((p) => projectCard(p, "project-card")));
-    $("side-list").append(...data.sideProjects.map((p) => projectCard(p, "side-card")));
+    $("project-list").append(...data.projects.map(projectRow));
+    $("side-list").append(...data.sideProjects.map(projectRow));
   }
 
   /* ---------- 5. Skills ---------- */
   function renderSkills() {
     $("skill-list").append(...data.skills.map((s) =>
-      el("li", { class: "glass hoverable skill-tile" },
-        image(s.icon, "", "tech-icon"),
-        el("span", { class: "skill-name" }, s.name),
-        el("span", { class: "skill-note" }, s.note),
-      ),
+      el("li", {}, el("strong", {}, s.name), el("span", {}, s.note)),
     ));
   }
 
   /* ---------- 6. Journey ---------- */
   function renderJourney() {
-    $("journey-list").append(...data.journey.map((item, i) => {
-      const expandable = item.details.length > 0;
-      const panelId = `journey-panel-${i}`;
-      const head = [
-        el("span", { class: "exp-period" }, item.period),
-        el("span", { class: "exp-main" },
-          el("span", { class: "exp-role" }, item.title),
-          el("span", { class: "badge" }, item.tag),
+    $("journey-list").append(...data.journey.map((item) =>
+      el("li", {},
+        el("p", { class: "journey-period" }, item.period),
+        el("div", {},
+          el("h3", {}, item.title, el("span", { class: "journey-tag" }, item.tag)),
+          ...(item.details.length ? [list(item.details)] : []),
         ),
-      ];
-      const row = el("li", { class: "exp-item" });
+      ),
+    ));
+  }
 
-      if (!expandable) {
-        row.append(el("div", { class: "glass exp-card" }, el("div", { class: "exp-head static" }, ...head)));
-        return row;
-      }
-
-      const button = el("button",
-        { type: "button", class: "exp-head", "aria-expanded": "false", "aria-controls": panelId },
-        ...head,
-        el("span", { class: "chevron", "aria-hidden": "true" }),
-      );
-      const panel = el("div", { class: "exp-panel", id: panelId },
-        el("div", { class: "exp-inner" }, list(item.details)),
-      );
-      row.append(el("div", { class: "glass hoverable exp-card" }, button, panel));
-      button.addEventListener("click", () => {
-        const open = row.classList.toggle("open");
-        button.setAttribute("aria-expanded", String(open));
-      });
-      return row;
-    }));
+  /* ---------- 푸터 ---------- */
+  function renderFooter() {
+    const email = data.profile.email;
+    $("contact-mail").textContent = email;
+    $("contact-mail").href = `mailto:${email}`;
+    $("copyright").textContent = data.footer;
   }
 
   /* ---------- 프로젝트 상세 모달 ---------- */
@@ -131,9 +124,11 @@
   function openProject(project) {
     $("modal-title").textContent = project.title;
     body.replaceChildren(
-      el("p", { class: "card-meta" }, meta(project)),
+      el("p", { class: "project-meta" }, meta(project)),
       el("p", { class: "detail-summary" }, project.summary),
       tags(project.tags),
+      ...(project.links.length ? [el("div", { class: "actions" }, ...project.links.map(external))] : []),
+      ...linkNotes(project.links),
       detailSection("내가 한 일", project.role),
       ...project.sections.map((s) => detailSection(s.heading, s.items)),
       ...project.images.map((img) =>
@@ -167,5 +162,5 @@
   renderProjects();
   renderSkills();
   renderJourney();
-  $("footer").textContent = data.footer;
+  renderFooter();
 })();

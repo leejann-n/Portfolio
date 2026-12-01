@@ -14,6 +14,8 @@ const SITE_DATA = {
   profile: {
     name: "이재은",
     title: "데이터 기반 AI Agent 개발자",
+    // 첫 화면의 큰 문장 (\n 은 줄바꿈)
+    headline: "데이터를 이해하고,\n반복 업무를 AI로 바꿉니다.",
     intro: "데이터 분석 전공을 바탕으로 AI Agent를 공부하고 있습니다.",
     // 첫 화면에 보이는 강점
     strengths: [
@@ -33,10 +35,11 @@ const SITE_DATA = {
   ],
 
   /*
-   * 3. Projects — 카드를 누르면 상세 내용이 열립니다.
+   * 3. Projects — 이미지나 '자세히 보기'를 누르면 상세 내용이 열립니다.
    *   role     : 내가 맡은 일
    *   sections : 상세 화면의 추가 항목 { heading: "제목", items: ["내용", ...] }
    *   images   : 상세 화면에 보여줄 이미지 { src: "경로", caption: "설명" }  (없으면 [])
+   *   links    : 바로가기 버튼 { label: "이름", url: "주소", note: "안내(생략 가능)" }  (없으면 [])
    */
   projects: [
     {
@@ -83,6 +86,9 @@ const SITE_DATA = {
           items: ["AI(Claude)로 만든 가상 업무 샘플 데이터로 검증했으며, 실제 사내 데이터는 사용하지 않음"],
         },
       ],
+      links: [
+        { label: "사이트 열기", url: "https://workclone-api-bruz.onrender.com/", note: "로그인 필요 · 첫 접속은 30~60초 걸릴 수 있음" },
+      ],
       images: [
         { src: "assets/images/projects/workclone.jpg", caption: "WorkClone 홈 화면 (화면의 수치는 시연용)" },
       ],
@@ -98,6 +104,9 @@ const SITE_DATA = {
       sections: [
         { heading: "서비스 흐름", items: ["장르별 소설 생성", "생성한 소설 요약 (키워드 추출)", "요약 내용을 바탕으로 일러스트 생성"] },
         { heading: "협업 방식", items: ["매주 수요일 정기 회의, 다음 회의까지 각자 과제 수행"] },
+      ],
+      links: [
+        { label: "Notion 기록", url: "https://golden-snow-cd6.notion.site/Illustrations-Beyond-the-Story-0a294deb01d6482f93d818324feda813" },
       ],
       images: [],
     },
@@ -125,6 +134,9 @@ const SITE_DATA = {
         },
         { heading: "진행 범위", items: ["데이터 탐색·전처리 단계까지 진행했으며, 대회에는 제출하지 않음"] },
       ],
+      links: [
+        { label: "Notion 기록", url: "https://electric-backpack-46f.notion.site/22a6fc6ed3c380a991e3df80d8f178c2" },
+      ],
       images: [],
     },
   ],
@@ -143,20 +155,21 @@ const SITE_DATA = {
         { heading: "담긴 게임", items: ["넘버 하이스트", "네온 스웜", "네온 스네이크", "자정의 벽돌", "레인 러너"] },
         { heading: "구성", items: ["Vite + TypeScript, 게임 화면은 HTML5 Canvas", "효과음은 Web Audio로 합성", "일부 게임은 단계별로 개발 중"] },
       ],
+      links: [],
       images: [{ src: "assets/images/projects/arcade.jpg", caption: "게임 포털 첫 화면" }],
     },
   ],
 
   // 5. Skills — note: 어디서 사용했는지
   skills: [
-    { name: "Python",      note: "대학 과정 · 풍력 데이터 분석", icon: "assets/images/tech/python.svg" },
-    { name: "SQL",         note: "대학 과정",                    icon: "assets/images/tech/sql.svg" },
-    { name: "PyTorch",     note: "대학 과정",                    icon: "assets/images/tech/pytorch.svg" },
-    { name: "pandas",      note: "풍력 데이터 분석",             icon: "assets/images/tech/pandas.svg" },
-    { name: "Claude Code", note: "게임 사이트 제작",             icon: "assets/images/tech/claude.svg" },
+    { name: "Python",      note: "대학 과정 · 풍력 데이터 분석" },
+    { name: "SQL",         note: "대학 과정" },
+    { name: "PyTorch",     note: "대학 과정" },
+    { name: "pandas",      note: "풍력 데이터 분석" },
+    { name: "Claude Code", note: "게임 사이트 제작" },
   ],
 
-  // 6. Journey (최근 것부터) — details가 있으면 눌러서 펼칠 수 있습니다.
+  // 6. Journey (최근 것부터) — details가 없으면 []
   journey: [
     {
       period: "2026.10 – 2027.04",
