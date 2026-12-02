@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <title>이재은 | AI Agent 워크플로</title>
-  <meta name="description" content="데이터에서 AI, 자동화로 이어지는 이재은의 포트폴리오">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b11">
+  <title>이재은 | AI Agent 포트폴리오</title>
+  <meta name="description" content="데이터에서 AI Agent까지, 노선도로 보는 이재은의 포트폴리오">
   <!-- 링크 공유 미리보기. 배포 주소가 바뀌면 og:url과 og:image도 바꾸세요. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -16,52 +17,69 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b4be6'/><path d='M28 50h44' stroke='white' stroke-width='9'/><circle cx='28' cy='50' r='13' fill='white'/><circle cx='72' cy='50' r='13' fill='white'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23080b11'/><path d='M20 70 L50 30 L80 70' stroke='%23ff4d9d' stroke-width='9' fill='none' stroke-linecap='round'/><circle cx='20' cy='70' r='10' fill='%2319c7d0'/><circle cx='50' cy='30' r='10' fill='white'/><circle cx='80' cy='70' r='10' fill='%23ffa73d'/></svg>">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Rubik:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-view="canvas">
+<body data-view="map">
   <header class="topbar">
-    <p class="brand"><span class="brand-dot" aria-hidden="true"></span><span id="brand-name"></span></p>
+    <p class="brand"><span class="brand-badge" aria-hidden="true"><b>M</b></span><span id="brand-name"></span></p>
     <div class="view-switch" role="group" aria-label="보기 방식">
-      <button type="button" data-view-button="canvas" aria-pressed="true">워크플로</button>
+      <button type="button" data-view-button="map" aria-pressed="true">노선도</button>
       <button type="button" data-view-button="all" aria-pressed="false">전체 보기</button>
     </div>
     <div class="top-actions">
-      <a id="top-github" class="btn btn-small btn-dark gh" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+      <a id="top-github" class="btn btn-small btn-ghost gh" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
       <button type="button" id="copy-mail" class="btn btn-small">이메일 복사</button>
     </div>
     <p id="copy-toast" class="toast" role="status"></p>
   </header>
 
   <main>
-    <!-- 워크플로 화면 -->
-    <div id="canvas-view">
-      <section class="canvas" aria-labelledby="headline">
-        <div class="intro-row">
-          <div>
-            <h1 id="headline"></h1>
-            <p id="intro" class="intro"></p>
-          </div>
-          <div class="run-area">
-            <button type="button" id="run-button" class="btn btn-run">▶ 실행</button>
-            <p class="hint">실행하면 단계가 차례로 켜집니다. 노드를 누르면 자세히 볼 수 있어요.</p>
+    <!-- 노선도 화면 -->
+    <div id="map-view">
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="eyebrow"></span></p>
+          <h1 id="headline"></h1>
+          <p id="intro" class="intro"></p>
+          <div class="hero-actions">
+            <button type="button" id="run-all" class="btn btn-run">▶ 전 노선 운행</button>
+            <p id="run-note" class="hint" role="status">역을 누르면 열차가 달려가 자세한 내용을 보여줘요.</p>
           </div>
         </div>
-
-        <ol id="pipeline" class="pipeline"></ol>
-
-        <div class="console">
-          <p class="console-title">실행 로그</p>
-          <ol id="log" aria-live="polite"></ol>
+        <div class="ticket" aria-hidden="true">
+          <img id="ticket-avatar" class="avatar" alt="">
+          <p class="ticket-name" id="ticket-name"></p>
+          <p class="ticket-role" id="ticket-role"></p>
+          <p class="ticket-route"><span>데이터</span><i></i><span>AI Agent</span></p>
         </div>
       </section>
 
-      <section class="history" aria-labelledby="h-history">
-        <h2 id="h-history">Journey</h2>
-        <ol id="history-list" class="timeline"></ol>
+      <section class="map-section" aria-label="노선도">
+        <div id="map-card" class="map-card">
+          <div class="map-toolbar">
+            <p class="map-title">노선 선택</p>
+            <div id="line-filter" class="line-filter" role="group" aria-label="노선 선택"></div>
+          </div>
+          <div id="metro-map" class="metro-map"></div>
+          <div id="metro-list" class="metro-list"></div>
+          <div id="line-card" class="line-card" hidden></div>
+          <p id="learned" class="learned"></p>
+          <div id="tip" class="tip" role="tooltip" hidden></div>
+        </div>
+        <p class="keys">방향키(←↑↓→)로 역을 옮기고 Enter로 열 수 있어요.</p>
+      </section>
+
+      <section class="board-section" aria-labelledby="h-board">
+        <div class="board">
+          <div class="board-head">
+            <h2 id="h-board">DEPARTURES <span>· 시간표 (Journey)</span></h2>
+          </div>
+          <ol id="board-list" class="board-list"></ol>
+        </div>
       </section>
     </div>
 
@@ -79,11 +97,17 @@
     <small id="copyright"></small>
   </footer>
 
-  <!-- 프로젝트 상세 패널 -->
+  <!-- 역 안내판 (프로젝트 상세) -->
   <dialog id="panel" class="panel" aria-labelledby="panel-title">
     <div class="panel-head">
-      <h2 id="panel-title"></h2>
-      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+      <div>
+        <p id="panel-pill" class="line-pill"></p>
+        <h2 id="panel-title"></h2>
+      </div>
+      <div class="panel-tools">
+        <button type="button" id="panel-link" class="tool-btn">링크 복사</button>
+        <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+      </div>
     </div>
     <div id="panel-body" class="panel-body"></div>
   </dialog>
@@ -103,7 +127,7 @@
   </dialog>
 
   <script src="data.js"></script>
-  <script src="workflow.js"></script>
+  <script src="map.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

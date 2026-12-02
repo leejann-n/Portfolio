@@ -8,6 +8,6 @@ if errorlevel 1 (
   exit /b 1
 )
 echo Keep this window open while viewing. Close it to stop the server.
-start "" http://localhost:8010/
-python -m http.server 8010 --bind 127.0.0.1
+start "" http://localhost:8020/
+python -m http.server 8020 --bind 127.0.0.1
 pause
