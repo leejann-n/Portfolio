@@ -699,6 +699,18 @@
       el("p", { class: "learned" }, `학습한 기술 · ${data.skills.learned.join(" · ")}`),
       el("h2", {}, "Projects"),
       el("div", { class: "summary-grid" }, ...projects.map(card)),
+      ...(data.moreProjects?.length ? [
+        el("h2", {}, "More Projects"),
+        el("div", { class: "more-grid" }, ...data.moreProjects.map((p) =>
+          el("article", { class: "more-card" },
+            el("h3", {}, p.title),
+            el("p", { class: "summary" }, p.summary),
+            ...(p.note ? [el("p", { class: "note" }, p.note)] : []),
+            el("p", { class: "more-tags" }, p.tags.join(" · ")),
+            el("p", { class: "more-links" }, ...p.links.map((l) =>
+              el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", "aria-label": `${p.title} ${l.label}` }, `${l.label} ↗`))),
+          ))),
+      ] : []),
       el("h2", {}, "Journey"),
       el("ol", { class: "all-journey" }, ...data.journey.map((item) =>
         el("li", {},

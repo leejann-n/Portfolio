@@ -455,6 +455,47 @@ const SITE_DATA = {
     },
   ],
 
+  // 4-1. More Projects — '전체 보기'에 작은 카드로만 보여줍니다. []로 비우면 숨겨집니다.
+  moreProjects: [
+    {
+      title: "NARU",
+      summary: "소리 내어 말하면 원어민이 평가해 주는 한일 언어교환 앱",
+      note: "모의 서버로 동작하는 데모",
+      tags: ["React Native", "Supabase"],
+      links: [
+        { label: "데모", url: "https://naruuu.netlify.app" },
+        { label: "GitHub", url: "https://github.com/leejann-n/NARU" },
+      ],
+    },
+    {
+      title: "Wallet Diary",
+      summary: "영수증 사진을 읽어 지출을 기록하고 분석하는 지갑 컨셉 가계부",
+      note: "데모에는 샘플 데이터가 들어 있음",
+      tags: ["Python", "OCR"],
+      links: [
+        { label: "데모", url: "https://leejann-n.github.io/Wallet-diary/" },
+        { label: "GitHub", url: "https://github.com/leejann-n/Wallet-diary" },
+      ],
+    },
+    {
+      title: "단톡방 대상 시상식",
+      summary: "카카오톡 대화 파일을 분석해 수상자를 발표하는 웹앱",
+      note: "대화 분석은 브라우저 안에서 처리",
+      tags: ["Next.js", "텍스트 분석"],
+      links: [{ label: "GitHub", url: "https://github.com/leejann-n/Chat-awards" }],
+    },
+    {
+      title: "Tori's Brick Adventure",
+      summary: "네 개의 세계를 모험하는 8비트 감성의 벽돌깨기 게임",
+      note: "PC 브라우저용",
+      tags: ["TypeScript", "Canvas"],
+      links: [
+        { label: "플레이", url: "https://leejann-n.github.io/Toris-brick-adventure/" },
+        { label: "GitHub", url: "https://github.com/leejann-n/Toris-brick-adventure" },
+      ],
+    },
+  ],
+
   // 5. Skills
   //   used    : 프로젝트에서 사용한 기술. projects에는 위 프로젝트의 id를 적습니다.
   //   learned : 학습만 한 기술 (아래에 작게 한 줄로 표시)

@@ -381,3 +381,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .badge { border-color: #555; color: #111; }
   a { text-decoration: none; }
 }
+
+/* 전체 보기: More Projects 작은 카드 */
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.more-card { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.more-card h3 { font-size: 1rem; line-height: 1.4; }
+.more-card .summary { margin-top: 6px; font-size: 0.88rem; line-height: 1.55; }
+.more-card .note { margin-top: 6px; }
+.more-tags { margin-top: 10px; color: var(--muted); font-size: 0.8rem; }
+.more-links { display: flex; gap: 14px; margin-top: auto; padding-top: 12px; font-size: 0.88rem; font-weight: 700; }
+@media print {
+  .more-card { padding: 10px 12px; border-color: #999; border-radius: 8px; background: #fff; break-inside: avoid; }
+  .more-tags { color: #333; }
+}
