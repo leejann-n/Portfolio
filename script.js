@@ -34,6 +34,9 @@
   const githubLinks = (label) => data.profile.github
     ? [el("a", { class: "gh", href: data.profile.github, target: "_blank", rel: "noopener noreferrer" }, label)]
     : [];
+  const linkedinLinks = () => data.profile.linkedin
+    ? [el("a", { href: data.profile.linkedin, target: "_blank", rel: "noopener noreferrer" }, "LinkedIn")]
+    : [];
 
   /* ---------- 노선 만들기 ---------- */
   const lines = METRO.lines
@@ -55,7 +58,7 @@
   const isGameLine = (line) => line.id === METRO.game.project;
 
   /* ---------- 지도 좌표 ---------- */
-  const G = { w: 1200, x0: 60, xp: 620, step: 200, top: 100, gap: 130, tx: 984, branchEnd: 780 };
+  const G = { w: 1200, x0: 60, xp: 620, step: 150, top: 100, gap: 130, tx: 984, branchEnd: 780 };
   G.h = G.top + (lines.length - 1) * G.gap + 90;
   lines.forEach((l, i) => { l.y = G.top + i * G.gap; });
   const trunk = lines.filter((l) => !l.branch);
@@ -74,7 +77,8 @@
     }
     const dy = G.ty + l.offset - l.y;
     const d = Math.abs(dy);
-    const x1 = G.tx - 60 - d;
+    // 바깥 노선일수록 조금 늦게 꺾어 비스듬한 구간이 겹치지 않게 합니다.
+    const x1 = G.tx - 60 - d + Math.abs(l.offset) * 0.42;
     l.d = d < 1
       ? `M${G.x0} ${l.y} H${G.tx}`
       : `M${G.x0} ${l.y} H${x1} L${x1 + d} ${l.y + Math.sign(dy) * d} H${G.tx}`;
@@ -182,6 +186,7 @@
           el("div", {}, el("dt", {}, "Email"), el("dd", {}, el("a", { href: `mailto:${me.email}` }, me.email))),
           ...(me.phone ? [el("div", {}, el("dt", {}, "Phone"), el("dd", {}, me.phone))] : []),
           ...(me.github ? [el("div", {}, el("dt", {}, "GitHub"), el("dd", {}, ...githubLinks(me.github.replace(/^https?:\/\//, ""))))] : []),
+          ...(me.linkedin ? [el("div", {}, el("dt", {}, "LinkedIn"), el("dd", {}, ...linkedinLinks()))] : []),
         ),
         el("div", { class: "links" }, copy, all),
         el("section", { class: "block" },
@@ -680,6 +685,7 @@
             el("a", { href: `mailto:${me.email}` }, me.email),
             ...(me.phone ? [el("span", {}, me.phone)] : []),
             ...githubLinks("github.com/" + (me.github || "").split("/").filter(Boolean).pop()),
+            ...linkedinLinks(),
           ),
         ),
         print,
@@ -771,6 +777,10 @@
       link.href = me.github;
       link.hidden = false;
     }
+  }
+  if (me.linkedin) {
+    $("foot-linkedin").href = me.linkedin;
+    $("foot-linkedin").hidden = false;
   }
   renderFilter();
   renderMap();

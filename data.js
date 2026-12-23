@@ -21,11 +21,16 @@ const SITE_DATA = {
     phone: "010-****-8849",
     // GitHub 주소. 비워두면("") GitHub 링크가 숨겨집니다.
     github: "https://github.com/leejann-n",
+    // LinkedIn 주소. 비워두면("") LinkedIn 링크가 숨겨집니다.
+    linkedin: "https://www.linkedin.com/in/재은-이-0487b244a",
     image: "assets/images/profile.svg",
   },
 
   // 2. 흐름 한 줄 — 누르면 해당 프로젝트(id)로 이동합니다. []로 비우면 숨겨집니다.
   flow: [
+    { title: "취업",    note: "공고 맞춤 준비",   project: "jobbrief" },
+    { title: "성분",    note: "규정 근거 분석",   project: "flipfact" },
+    { title: "공지",    note: "마감·할 일 추출",  project: "sowhat" },
     { title: "데이터",  note: "탐색과 전처리",   project: "wind" },
     { title: "AI 모델", note: "GPT 파인튜닝",    project: "story" },
     { title: "자동화",  note: "문서 업무 자동화", project: "workclone" },
@@ -42,6 +47,166 @@ const SITE_DATA = {
    *   links    : 바로가기 버튼 { label: "이름", url: "주소", note: "안내(생략 가능)" }  (없으면 [])
    */
   projects: [
+    {
+      color: "#f7efe0",
+      id: "jobbrief",
+      short: "JobBrief",
+      title: "JobBrief · 공고 맞춤 취업 준비 에이전트",
+      period: "2026.12",
+      type: "개인 프로젝트 · Claude Code 활용",
+      thumbnail: "assets/images/projects/jobbrief.jpg",
+      summary: "채용 공고와 이력서로 기업 분석, 경험 갭 분석, 자소서·면접 준비를 돕는 AI 에이전트",
+      tags: ["LangGraph", "RAG", "Text-to-SQL", "LLM 평가"],
+      role: [
+        "재무 숫자는 SQL로 조회하고, 사업보고서는 RAG로 근거를 찾도록 역할을 분리",
+        "모든 리스크 항목에 출처를 붙이고, 출처가 없는 항목은 코드가 제거하도록 설계",
+        "목표를 먼저 정한 뒤 측정하고, 통과와 미달을 모두 기록하는 평가 체계 구성",
+      ],
+      stepsTitle: "분석 흐름",
+      steps: [
+        { title: "공고 구조화", note: "요구 역량 추출" },
+        { title: "기업 조회", note: "DART 재무·공시" },
+        { title: "리스크 분석", note: "사업보고서 RAG" },
+        { title: "갭 분석", note: "요구 역량 × 내 경험" },
+        { title: "브리프", note: "출처가 붙은 요약" },
+      ],
+      sections: [
+        {
+          heading: "평가 결과",
+          items: [
+            "재무 자연어 질의: 확장 40문항 40/40 정답, 숫자 환각 0건",
+            "사업보고서 검색: 질문 30개에서 Recall@5 0.967",
+            "리스크 근거성: 첫 측정 93.0%로 통과했지만, 4회 반복하면 75.0~88.4%로 목표(93%) 미달",
+          ],
+        },
+        {
+          heading: "배운 점",
+          items: [
+            "한 번의 측정으로 통과한 결과도 반복하면 재현되지 않을 수 있어, 반복 측정으로 변동을 확인하고 결론을 고침",
+          ],
+        },
+        {
+          heading: "한계",
+          items: [
+            "가상 공고·가상 이력서로 검증했고, 근거성 채점 모델이 생성 모델과 같음",
+            "전체 분석 시간(중앙값 93초)이 목표 90초에 미달",
+          ],
+        },
+      ],
+      links: [
+        { label: "온라인 데모", url: "https://jobbrief-demo.streamlit.app/", note: "저장된 가상 데이터를 보는 읽기 전용 화면 · 첫 접속은 느릴 수 있음" },
+        { label: "GitHub", url: "https://github.com/leejann-n/JobBrief" },
+      ],
+      images: [
+        { src: "assets/images/projects/jobbrief.jpg", caption: "분석 화면 (가상 공고·가상 이력서)" },
+      ],
+    },
+    {
+      color: "#fdeef5",
+      id: "flipfact",
+      short: "FlipFact",
+      title: "FlipFact · 화장품 성분 분석 에이전트",
+      period: "2026.12 – 개발 중",
+      type: "개인 프로젝트 · Claude Code 활용",
+      thumbnail: "assets/images/projects/flipfact.jpg",
+      summary: "식약처 고시 규칙이 판정하고, AI는 근거를 붙여 설명만 하는 성분 분석 서비스",
+      tags: ["LangGraph", "공공데이터", "RAG", "회귀 테스트"],
+      role: [
+        "식약처 공공데이터와 고시 별표 1,325항목을 정제해 규칙 데이터로 구축",
+        "규정 판정은 코드가, 설명은 LLM이 맡고 근거 없는 문장은 걸러내는 구조로 설계",
+        "평가 점수가 기준선보다 나빠지면 push를 막는 회귀 게이트 구성",
+      ],
+      stepsTitle: "분석 흐름",
+      steps: [
+        { title: "성분 읽기", note: "텍스트 입력" },
+        { title: "이름 맞추기", note: "정확·퍼지·임베딩" },
+        { title: "규정 검사", note: "고시 별표 1·2" },
+        { title: "설명", note: "근거가 달린 문장" },
+        { title: "검증", note: "근거 없는 문장 제거" },
+      ],
+      sections: [
+        {
+          heading: "평가 결과",
+          items: [
+            "성분 이름 맞추기: 정확도 99.8% (631/632)",
+            "규정 검사: 별표 항목 61/61, 제품 기준 88.9% (16/18)로 목표 100%에는 미달",
+            "지식 검색: 상위 1건 적중 40/40, 근거 없는 질문 기권 8/8",
+          ],
+        },
+        {
+          heading: "현재 상태와 다음 단계",
+          items: [
+            "성분 분석 기능까지 배포 완료, 계속 개발 중",
+            "배포본은 규정 판정과 근거만 보여주며 AI 설명은 꺼져 있음",
+            "다음 단계: 개인화, 제품 비교, 인사이트 대시보드",
+          ],
+        },
+        {
+          heading: "한계",
+          items: [
+            "제품 기준 평가가 18건으로 작고, 전성분표만으로는 배합 농도를 판단할 수 없음",
+            "의료 진단이 아니며, 규정에 걸리지 않았다는 것이 안전하다는 뜻은 아님",
+          ],
+        },
+      ],
+      links: [
+        { label: "사이트 열기", url: "https://flipfact.streamlit.app", note: "첫 접속은 30~60초 걸릴 수 있음" },
+        { label: "GitHub", url: "https://github.com/leejann-n/Flipfact" },
+      ],
+      images: [
+        { src: "assets/images/projects/flipfact-cards.jpg", caption: "성분표와 판정 카드 (예시용 가상 목록)" },
+      ],
+    },
+    {
+      color: "#eaf2ff",
+      id: "sowhat",
+      short: "SoWhat?",
+      title: "SoWhat? · 공지 정리 서비스",
+      period: "2026.12",
+      type: "개인 프로젝트 · Claude Code 활용",
+      thumbnail: "assets/images/projects/sowhat.jpg",
+      summary: "긴 공지에서 마감·할 일·놓치면·금지만 원문 근거와 함께 뽑아 주는 웹 서비스",
+      tags: ["Next.js", "Supabase", "Claude API", "근거 검증"],
+      role: [
+        "AI가 찾은 근거 문장이 원문에 있는지 코드로 대조하고, 확인되지 않으면 '확인 필요'로 표시",
+        "'내일', '다음 주 금요일' 같은 상대 날짜는 AI가 아니라 코드가 계산하도록 설계",
+        "구글 캘린더 동기화, 공유 링크, 저장한 공지 안에서만 답하는 챗봇까지 구현·배포",
+      ],
+      stepsTitle: "처리 흐름",
+      steps: [
+        { title: "공지 입력", note: "글·캡처·PDF·Word" },
+        { title: "AI 추출", note: "4가지 유형으로 분류" },
+        { title: "코드 검증", note: "근거 문장과 날짜 확인" },
+        { title: "정리", note: "할 일 목록과 달력" },
+      ],
+      sections: [
+        {
+          heading: "평가 결과",
+          items: [
+            "추출 재현율 96.7% (117/121), 정밀도 84.8% (117/138)",
+            "날짜 정확도 96.2% (51/53), 놓친 마감 정답 0개",
+          ],
+        },
+        {
+          heading: "가장 어려웠던 점과 해결",
+          items: [
+            "정밀도를 높이려고 프롬프트 규칙을 더했더니 재현율이 92.6%에서 74.4%로 하락",
+            "핵심 항목을 숨기던 규칙을 찾아 철회하고, 다음 평가에서 98.3%로 회복",
+          ],
+        },
+        {
+          heading: "한계",
+          items: ["직접 쓴 가상 공지 20건으로 평가해, 실제 공지에서는 결과가 다를 수 있음"],
+        },
+      ],
+      links: [
+        { label: "사이트 열기", url: "https://sowhat-notice.vercel.app" },
+        { label: "GitHub", url: "https://github.com/leejann-n/SoWhat-notice" },
+      ],
+      images: [
+        { src: "assets/images/projects/sowhat.jpg", caption: "분석 결과 화면 (예시 공지)" },
+      ],
+    },
     {
       color: "#e8f5ee",
       id: "workclone",
@@ -295,6 +460,13 @@ const SITE_DATA = {
   //   learned : 학습만 한 기술 (아래에 작게 한 줄로 표시)
   skills: {
     used: [
+      { name: "LangGraph",        projects: ["jobbrief", "flipfact"] },
+      { name: "RAG",              projects: ["jobbrief", "flipfact"] },
+      { name: "Text-to-SQL",      projects: ["jobbrief"] },
+      { name: "공공데이터 정제",  projects: ["flipfact"] },
+      { name: "Next.js",          projects: ["sowhat"] },
+      { name: "Supabase",         projects: ["sowhat"] },
+      { name: "AI 근거 검증",     projects: ["sowhat"] },
       { name: "Python",           projects: ["wind"] },
       { name: "Pandas",           projects: ["wind"] },
       { name: "GPT 파인튜닝",     projects: ["story"] },
