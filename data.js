@@ -215,7 +215,7 @@ const SITE_DATA = {
       period: "2026.12",
       type: "개인 프로젝트 · Claude Code 활용",
       thumbnail: "assets/images/projects/kbeauty.jpg",
-      summary: "식약처 보고 데이터 약 20만 건으로 본 기능성 화장품의 흐름과 업체 집중도",
+      summary: "식약처 보고 데이터 약 20만 건으로 본 기능성 화장품 시장. 리포트와 대시보드",
       tags: ["SQL", "Python", "공공데이터", "데이터 시각화"],
       role: [
         "공공데이터 API로 199,312건을 수집하고 SQLite에 적재해 SQL로 분석",
@@ -236,6 +236,8 @@ const SITE_DATA = {
           items: [
             "같은 기간 기준 보고 건수가 2023년 14,826건에서 2026년 23,279건으로 57% 증가",
             "보고 업체가 2,594곳에서 4,089곳으로 늘었고, 업체당 보고는 5.8건에서 5.7건으로 거의 그대로",
+            "제품명 1,000개당 PDRN이 들어간 수가 4.3개에서 55.1개로 12.9배 증가 (2021~2023년 → 2024~2026년)",
+            "새 업체 6,088곳 중 첫 보고 후 1~2년 사이에 다시 보고한 곳은 35.8%",
             "미백 비중은 5.6%p 늘어 기준(5%p)을 넘었지만, 한 회사를 빼면 4.8%p라 추세로 단정하지 않음",
           ],
         },
@@ -244,6 +246,7 @@ const SITE_DATA = {
           items: [
             "기능 이름 칸에 자외선 차단이 없어 0건으로 집계될 뻔함",
             "효능 문서 본문과 SPF 값을 함께 읽어 41,807건을 찾고, 2014년 이후 99.9%를 분류",
+            "2023년 '비건' 제품명 급증은 한 회사의 대량 보고(619건 중 361건)가 만든 착시임을 확인",
           ],
         },
         {
@@ -256,10 +259,12 @@ const SITE_DATA = {
       ],
       links: [
         { label: "리포트 보기", url: "reports/kbeauty.html" },
+        { label: "대시보드", url: "reports/kbeauty-dashboard.html" },
         { label: "GitHub", url: "https://github.com/leejann-n/kbeauty-market-analysis" },
       ],
       images: [
         { src: "assets/images/projects/kbeauty-report.jpg", caption: "분석 리포트 첫 화면" },
+        { src: "assets/images/projects/kbeauty-dashboard.jpg", caption: "대시보드" },
       ],
     },
     {
