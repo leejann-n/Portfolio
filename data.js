@@ -31,7 +31,7 @@ const SITE_DATA = {
     { title: "취업",    note: "공고 맞춤 준비",   project: "jobbrief" },
     { title: "성분",    note: "규정 근거 분석",   project: "flipfact" },
     { title: "공지",    note: "마감·할 일 추출",  project: "sowhat" },
-    { title: "데이터",  note: "탐색과 전처리",   project: "wind" },
+    { title: "데이터",  note: "시장 흐름 분석",  project: "kbeauty" },
     { title: "AI 모델", note: "GPT 파인튜닝",    project: "story" },
     { title: "자동화",  note: "문서 업무 자동화", project: "workclone" },
   ],
@@ -205,6 +205,61 @@ const SITE_DATA = {
       ],
       images: [
         { src: "assets/images/projects/sowhat.jpg", caption: "분석 결과 화면 (예시 공지)" },
+      ],
+    },
+    {
+      color: "#e6f4fd",
+      id: "kbeauty",
+      short: "K-Beauty 분석",
+      title: "K-Beauty Market Analysis · 기능성 화장품 시장 분석",
+      period: "2026.12",
+      type: "개인 프로젝트 · Claude Code 활용",
+      thumbnail: "assets/images/projects/kbeauty.jpg",
+      summary: "식약처 보고 데이터 약 20만 건으로 본 기능성 화장품의 흐름과 업체 집중도",
+      tags: ["SQL", "Python", "공공데이터", "데이터 시각화"],
+      role: [
+        "공공데이터 API로 199,312건을 수집하고 SQLite에 적재해 SQL로 분석",
+        "결과를 보기 전에 지표와 판정 기준을 정하고, 바꾼 점은 기록으로 남김",
+        "특정 회사의 대량 보고를 뺀 결과까지 비교해 결론이 유지되는지 확인",
+      ],
+      stepsTitle: "분석 과정",
+      steps: [
+        { title: "질문·기준", note: "결과를 보기 전에" },
+        { title: "수집", note: "공공데이터 API" },
+        { title: "정제", note: "기능 유형 분류" },
+        { title: "SQL 분석", note: "추이·비중·집중도" },
+        { title: "검증", note: "한 회사 제외 비교" },
+      ],
+      sections: [
+        {
+          heading: "결론",
+          items: [
+            "같은 기간 기준 보고 건수가 2023년 14,826건에서 2026년 23,279건으로 57% 증가",
+            "보고 업체가 2,594곳에서 4,089곳으로 늘었고, 업체당 보고는 5.8건에서 5.7건으로 거의 그대로",
+            "미백 비중은 5.6%p 늘어 기준(5%p)을 넘었지만, 한 회사를 빼면 4.8%p라 추세로 단정하지 않음",
+          ],
+        },
+        {
+          heading: "가장 어려웠던 점과 해결",
+          items: [
+            "기능 이름 칸에 자외선 차단이 없어 0건으로 집계될 뻔함",
+            "효능 문서 본문과 SPF 값을 함께 읽어 41,807건을 찾고, 2014년 이후 99.9%를 분류",
+          ],
+        },
+        {
+          heading: "한계",
+          items: [
+            "보고 건수는 매출이나 신제품 수가 아님",
+            "같은 자료를 쓴 언론 보도보다 건수가 1.5~3.1% 적고, 원인은 확인하지 못함",
+          ],
+        },
+      ],
+      links: [
+        { label: "리포트 보기", url: "reports/kbeauty.html" },
+        { label: "GitHub", url: "https://github.com/leejann-n/kbeauty-market-analysis" },
+      ],
+      images: [
+        { src: "assets/images/projects/kbeauty-report.jpg", caption: "분석 리포트 첫 화면" },
       ],
     },
     {
@@ -504,18 +559,19 @@ const SITE_DATA = {
       { name: "LangGraph",        projects: ["jobbrief", "flipfact"] },
       { name: "RAG",              projects: ["jobbrief", "flipfact"] },
       { name: "Text-to-SQL",      projects: ["jobbrief"] },
-      { name: "공공데이터 정제",  projects: ["flipfact"] },
+      { name: "공공데이터 정제",  projects: ["flipfact", "kbeauty"] },
       { name: "Next.js",          projects: ["sowhat"] },
       { name: "Supabase",         projects: ["sowhat"] },
       { name: "AI 근거 검증",     projects: ["sowhat"] },
-      { name: "Python",           projects: ["wind"] },
+      { name: "SQL",              projects: ["kbeauty"] },
+      { name: "Python",           projects: ["kbeauty", "wind"] },
       { name: "Pandas",           projects: ["wind"] },
       { name: "GPT 파인튜닝",     projects: ["story"] },
       { name: "텍스트 전처리",    projects: ["story"] },
       { name: "문서 업무 자동화", projects: ["workclone"] },
       { name: "Claude Code",      projects: ["arcade"] },
     ],
-    learned: ["R", "SQL", "PyTorch"],
+    learned: ["R", "PyTorch"],
   },
 
   // 6. Journey (최근 것부터) — details가 없으면 []

@@ -14,9 +14,9 @@ const METRO = {
     { project: "jobbrief",  color: "#9a82ff", strong: "#5a3fd0" },
     { project: "flipfact",  color: "#5fd38a", strong: "#1f7a45" },
     { project: "sowhat",    color: "#5aa2ff", strong: "#2257b8" },
+    { project: "kbeauty",   color: "#19c7d0", strong: "#0b7f86" },
     { project: "workclone", color: "#ffa73d", strong: "#a85200" },
-    { project: "wind",      color: "#19c7d0", strong: "#0b7f86" },
-    // Story Illustrations는 노선도에서 빼고 '전체 보기'에만 보여줍니다.
+    // 풍력 데이터 분석과 Story Illustrations는 노선도에서 빼고 '전체 보기'에만 보여줍니다.
     // branch: true → 종착역으로 합쳐지지 않고 따로 달리는 지선
     { project: "arcade",    color: "#ff4d9d", strong: "#c41163", branch: true, name: "게임선" },
   ],
