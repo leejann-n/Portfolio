@@ -567,16 +567,9 @@ const SITE_DATA = {
       summary: "카카오톡 대화 파일을 분석해 수상자를 발표하는 웹앱",
       note: "대화 분석은 브라우저 안에서 처리",
       tags: ["Next.js", "텍스트 분석"],
-      links: [{ label: "GitHub", url: "https://github.com/leejann-n/Chat-awards" }],
-    },
-    {
-      title: "Tori's Brick Adventure",
-      summary: "네 개의 세계를 모험하는 8비트 감성의 벽돌깨기 게임",
-      note: "PC 브라우저용",
-      tags: ["TypeScript", "Canvas"],
       links: [
-        { label: "플레이", url: "https://leejann-n.github.io/Toris-brick-adventure/" },
-        { label: "GitHub", url: "https://github.com/leejann-n/Toris-brick-adventure" },
+        { label: "사이트", url: "https://chatawards.vercel.app/" },
+        { label: "GitHub", url: "https://github.com/leejann-n/Chat-awards" },
       ],
     },
   ],

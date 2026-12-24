@@ -1,5 +1,9 @@
 # 포트폴리오 사이트 · 노선도
 
+**[사이트 열기 → leejaeeun-portfolio.vercel.app](https://leejaeeun-portfolio.vercel.app/)**
+
+[![이재은 · AI Agent 개발자 포트폴리오](assets/images/og.png)](https://leejaeeun-portfolio.vercel.app/)
+
 빌드 과정이 없는 HTML + CSS + JavaScript 사이트입니다.
 프로젝트와 기술을 지하철 노선도로 보여주고, 역을 누르면 열차가 달려가 상세 내용을 엽니다.
 
