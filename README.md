@@ -46,7 +46,7 @@
 
 ## 배포
 
-이 폴더는 <https://github.com/leejann-n/portfolio> 의 `main` 브랜치에 연결해 쓰도록 만들었습니다.
+이 폴더는 <https://github.com/leejann-n/Portfolio> 의 `main` 브랜치에 연결해 쓰도록 만들었습니다.
 `git push`하면 Vercel이 자동 배포합니다.
 
 배포하면 `data.js`의 이메일과 전화번호 칸 값이 누구에게나 공개됩니다.
