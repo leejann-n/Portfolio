@@ -532,6 +532,17 @@ const SITE_DATA = {
   // 4-1. More Projects — '전체 보기'에 작은 카드로만 보여줍니다. []로 비우면 숨겨집니다.
   moreProjects: [
     {
+      title: "암행어사, 빈 곳간",
+      summary: "단서를 모아 범인을 지목하고, 내린 판결이 다음 계절을 바꾸는 3D 추리극",
+      note: "설치 없이 브라우저에서 플레이",
+      tags: ["Three.js", "JavaScript"],
+      links: [
+        { label: "플레이", url: "https://leejann-n.github.io/eosa-empty-granary/" },
+        { label: "제작기", url: "https://leejann-n.github.io/eosa-empty-granary/portfolio/" },
+        { label: "GitHub", url: "https://github.com/leejann-n/eosa-empty-granary" },
+      ],
+    },
+    {
       title: "NARU",
       summary: "소리 내어 말하면 원어민이 평가해 주는 한일 언어교환 앱",
       note: "모의 서버로 동작하는 데모",
