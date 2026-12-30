@@ -477,6 +477,57 @@ const SITE_DATA = {
   // 4. Side Project
   sideProjects: [
     {
+      color: "#f6e9ec",
+      id: "wine",
+      short: "와인은 처음이라",
+      title: "와인은 처음이라 · 와인 추천 게임",
+      period: "2026.12",
+      type: "개인 프로젝트 · Claude 활용",
+      thumbnail: "assets/images/projects/wine.jpg",
+      summary: "손님의 애매한 주문을 듣고 실제 와인 2,000종에서 한 병을 고르는 추천 게임",
+      tags: ["추천 시스템", "JavaScript", "Python", "Canvas"],
+      role: [
+        "와인을 잘 모르는 사람이 놀면서 고르는 법을 배우도록 게임, 추천, 취향 테스트, 일기, 수업을 하나로 기획",
+        "직접 해 보며 단조로운 진행, 비슷한 질문, 적은 와인 수 같은 문제를 찾아 고쳐 나감",
+        "맛 점수와 가격은 추정치라는 점을 화면과 문서에 표시",
+      ],
+      stepsTitle: "추천 흐름",
+      steps: [
+        { title: "말 이해", note: "음식·상황·맛·예산" },
+        { title: "채점", note: "2,000병 모두 비교" },
+        { title: "취향 반영", note: "일기와 테스트" },
+        { title: "세 병 제안", note: "서로 다른 이유와 함께" },
+      ],
+      sections: [
+        {
+          heading: "데이터",
+          items: [
+            "연구용 공개 데이터 X-Wines 약 10만 종에서 2,000종을 골라 스타일 269가지, 나라 31곳으로 정리",
+            "당도·바디·산도·타닌과 가격은 스타일별로 어림한 값",
+          ],
+        },
+        {
+          heading: "확인한 것",
+          items: [
+            "한국어 요청 66개와 술을 권하면 안 되는 상황 5개에서 71/71 통과 (규칙과 함께 쓴 질문)",
+            "취향 테스트의 모든 답 조합 65,536가지에서 12유형이 각각 약 8.3%로 고르게 나옴",
+          ],
+        },
+        {
+          heading: "한계",
+          items: [
+            "정해진 규칙으로 답해서 처음 보는 표현은 못 알아들을 수 있음",
+            "일기와 게임 기록은 쓰던 브라우저에만 저장됨",
+          ],
+        },
+      ],
+      links: [
+        { label: "게임 플레이", url: "https://leejann-n.github.io/first-time-wine/", note: "설치 없이 PC와 모바일에서" },
+        { label: "GitHub", url: "https://github.com/leejann-n/first-time-wine" },
+      ],
+      images: [{ src: "assets/images/projects/wine.jpg", caption: "손님의 주문을 듣는 게임 화면 (손님 그림은 AI 생성)" }],
+    },
+    {
       color: "#fdeef5",
       id: "arcade",
       short: "MIDNIGHT ARCADE",
