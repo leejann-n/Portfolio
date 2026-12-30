@@ -484,7 +484,7 @@ const SITE_DATA = {
       period: "2026.12",
       type: "개인 프로젝트 · Claude 활용",
       thumbnail: "assets/images/projects/wine.jpg",
-      summary: "손님의 애매한 주문을 듣고 실제 와인 2,000종에서 한 병을 고르는 추천 게임",
+      summary: "와인 가게에서 일한 경험으로 만든, 실제 와인 2,000종에서 한 병을 고르는 추천 게임",
       tags: ["추천 시스템", "JavaScript", "Python", "Canvas"],
       role: [
         "와인을 잘 모르는 사람이 놀면서 고르는 법을 배우도록 게임, 추천, 취향 테스트, 일기, 수업을 하나로 기획",
@@ -499,6 +499,13 @@ const SITE_DATA = {
         { title: "세 병 제안", note: "서로 다른 이유와 함께" },
       ],
       sections: [
+        {
+          heading: "만든 이유",
+          items: [
+            "와인 가게에서 일할 때 정보가 방대해 공부하기 어려웠던 경험에서 출발",
+            "실제 손님에게 추천했던 상황(교수님 선물, 회·소고기에 맞는 와인, 파티)을 게임 속 주문과 추천 규칙으로 옮김",
+          ],
+        },
         {
           heading: "데이터",
           items: [
